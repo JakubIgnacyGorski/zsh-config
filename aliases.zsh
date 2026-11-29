@@ -4,6 +4,9 @@ alias src='source ./.venv/bin/activate'
 alias ssh='TERM=${TERM/xterm-kitty/xterm-256color} ssh'
 alias ls='ls --color=auto'
 alias joplin="$HOME/.joplin/Joplin.AppImage"
+alias tx='tmuxa'
+alias clang-recusive='clang-format-recursive'
+alias clang-r='clang-format-recursive'
 
 # Git aliases - source: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git
 alias gst='git status'
@@ -38,4 +41,3 @@ alias hotspot-off='nmcli connection down Hotspot'
 # Due to Brave corrupting fonts some flatpak apps not work: https://github.com/flathub/org.localsend.localsend_app/issues/87#issuecomment-6972966540
 alias repair-font='[[ -d "$HOME/.cache/fontconfig.bak" ]] && rm -r "$HOME/.cache/fontconfig.bak" && mv "$HOME/.cache/fontconfig" "$HOME/.cache/fontconfig.bak" && fc-cache -rf'
 
-alias tx='tmuxa'
