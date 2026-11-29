@@ -129,3 +129,18 @@ function windows() {
   echo "Rebooting to Windows (Boot$id)..."
   sudo efibootmgr -n "$id" && systemctl reboot
 }
+
+function hotspot-on() {
+  nmcli connection up Hotspot || exit $?
+
+  local SSID="$(nmcli -g 802-11-wireless.ssid connection show Hotspot)"
+  local PASS="$(nmcli -s -g 802-11-wireless-security.psk connection show Hotspot)"
+
+  echo "SSID: $SSID"
+  echo "Password: $PASS"
+
+  if command -v qrencode >/dev/null 2>&1; then
+    echo
+    qrencode -t ansiutf8 "WIFI:T:WPA;S:${SSID};P:${PASS};;"
+  fi
+}
