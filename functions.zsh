@@ -144,3 +144,15 @@ function hotspot-on() {
     qrencode -t ansiutf8 "WIFI:T:WPA;S:${SSID};P:${PASS};;"
   fi
 }
+
+yt-dlpaudio() {
+  yt-dlp -f "ba/b" -x \
+    --yes-playlist \
+    --embed-metadata \
+    --embed-thumbnail \
+    --convert-thumbnails jpg \
+    --parse-metadata "%(playlist_index|)s:%(track_number)s" \
+    --download-archive "ytaudio-archive.txt" \
+    -o '%(playlist_title&{}/|)s%(playlist_index&{} - |)s%(title)s [%(id)s].%(ext)s' \
+    "$1"
+}
